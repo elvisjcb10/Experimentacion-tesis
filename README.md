@@ -322,3 +322,4 @@ declarada, cobertura, uso, estado documental y acción pendiente. La tabla
 distingue entre haber identificado un portal institucional y poder reconstruir
 cada valor desde el archivo original. No deben darse por verificadas las filas
 marcadas como parciales o pendientes.
+# Experimentacion-tesis
