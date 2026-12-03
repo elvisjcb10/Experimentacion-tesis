@@ -1,0 +1,10 @@
+nivel,comprobacion,cantidad,detalle
+OK,Fechas duplicadas,0,Deben ser cero.
+OK,Meses faltantes,0,
+OK,Valores negativos no permitidos,0,Inflación y temperatura se excluyen porque pueden ser negativas.
+OK,Nacionales + extranjeros = total,0,Comprobación exacta por fila.
+ADVERTENCIA,Meses con cero visitantes,8,Se conservan; pueden representar cierres reales o incidencias de registro.
+ADVERTENCIA,Cero publicado de febrero de 2026,1,Se conserva y 2026 no se usa como evaluación.
+ADVERTENCIA,Precipitación de febrero de 2022,1,Valor publicado: 851.11 mm; requiere cotejo.
+ADVERTENCIA,Cobertura aeropuerto reciente,6,Parte de 2020-2025 procede de copias secundarias; requiere cotejo documental.
+ADVERTENCIA,Equivalencia Parque/Explanada,1,La equivalencia administrativa histórica requiere confirmación institucional.

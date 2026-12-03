@@ -1,0 +1,13 @@
+﻿\clearpage
+\chapter*{Conclusiones}
+\phantomsection\addcontentsline{toc}{chapter}{Conclusiones}
+
+El objetivo general se cumplió mediante una comparación temporal reproducible de variables internas y externas. El conjunto consolidado de 210 meses permitió construir 48 pronósticos de validación y 24 de evaluación retrospectiva, con un mismo corte de disponibilidad para las variables observacionales.
+
+El aporte de las variables externas dependió de la configuración. En Ridge, los pasajeros del aeropuerto redujeron el MAE de 9\,579,23 a 9\,176,04 visitas, una mejora de 4,21\%; los indicadores económicos redujeron el error en 1,03\%. Los demás grupos probados no mejoraron a Ridge con historial en el periodo de evaluación.
+
+Ridge con aeropuerto permaneció como la mejor configuración de aprendizaje automático al excluir los meses con cero y al restringir la validación a 2022--2023. Sin embargo, su ganancia frente a Ridge con historial ocurrió en 14 de 24 meses y el intervalo de bloques al 95\% incluyó cero. La mejora de 4,21\% constituye, por ello, una diferencia descriptiva moderada y no evidencia concluyente de superioridad.
+
+ETS con historial alcanzó el menor MAE global, 7\,657,29 visitas. Así, la evidencia disponible favorece un modelo estadístico sencillo para este periodo, aunque no establece superioridad universal ni invalida posibles mejoras de variables externas en otros datos o algoritmos.
+
+La interpretación está limitada por el carácter retrospectivo de la evaluación, el supuesto de disponibilidad $t-2$, las advertencias de calidad y la equivalencia histórica pendiente entre registros del Parque y de la Explanada. El siguiente paso es cotejar documentalmente las fuentes y evaluar pronósticos emitidos antes de observar nuevos meses.

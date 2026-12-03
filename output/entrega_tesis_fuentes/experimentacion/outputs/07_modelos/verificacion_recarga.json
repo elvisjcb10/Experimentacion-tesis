@@ -1,0 +1,8 @@
+{
+  "archivo": "outputs\\07_modelos\\modelo_ml_seleccionado.joblib",
+  "recarga_correcta": true,
+  "prediccion_original": 74929.49461344484,
+  "prediccion_recargada": 74929.49461344484,
+  "diferencia_absoluta": 0.0,
+  "columnas_coinciden": true
+}

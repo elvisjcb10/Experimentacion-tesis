@@ -1,0 +1,16 @@
+Compilación de la tesis
+
+Abra PowerShell en esta carpeta y ejecute, en este orden:
+
+pdflatex main.tex
+biber main
+pdflatex main.tex
+pdflatex main.tex
+pdflatex main.tex
+
+Se requiere MiKTeX con los paquetes biblatex, biblatex-apa y glossaries.
+La última pasada actualiza las páginas de las listas de abreviaturas,
+símbolos y términos. No hace falta ejecutar makeglossaries.
+Las referencias utilizan APA 7 mediante biblatex-apa; no ejecute bibtex.
+El archivo final se genera como main.pdf. Para presentarlo en Classroom,
+renómbrelo como 220548_ElvisJair_Casafranca_Benavides.pdf.

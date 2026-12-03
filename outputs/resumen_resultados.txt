@@ -1,0 +1,8 @@
+ML elegido SOLO en validación: E06_aeropuerto / Ridge
+MAE validación: 15173.84
+MAE evaluación retrospectiva: 8993.93
+No es prueba independiente: datos ya explorados. Rezago t-2 supuesto.
+Las variables de clima y turismo se usan rezagadas. Los ceros publicados se conservan.
+Aeropuerto reciente de fuente secundaria pendiente de cotejo. No hay datos sociales completos.
+No se garantiza mejora por variables externas. Consulte aporte_variables.csv (delta negativo = mejora).
+Tiempo: 108.8 s; RSS pico: 258.2 MiB.

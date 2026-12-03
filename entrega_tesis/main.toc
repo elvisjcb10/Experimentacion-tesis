@@ -1,0 +1,63 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Resumen}{I}{section*.2}%
+\contentsline {chapter}{Abstract}{II}{section*.4}%
+\contentsline {chapter}{Índice general}{III}{section*.5}%
+\contentsline {chapter}{Índice de figuras}{V}{section*.7}%
+\contentsline {chapter}{Índice de tablas}{VI}{section*.9}%
+\contentsline {chapter}{Índice de ecuaciones}{VII}{section*.11}%
+\contentsline {chapter}{Índice de anexos}{VIII}{section*.13}%
+\contentsline {chapter}{Lista de abreviaturas}{IX}{section*.16}%
+\contentsline {chapter}{Lista de símbolos}{X}{section*.18}%
+\contentsline {chapter}{Introducción}{1}{section*.21}%
+\contentsline {chapter}{\numberline {I}Planteamiento del problema}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Descripción de la realidad problemática}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Delimitación}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Formulación del problema}{2}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Problema general}{2}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Problemas específicos}{2}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}Objetivos}{3}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Objetivo general}{3}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Objetivos específicos}{3}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Justificación y alcance}{3}{section.1.5}%
+\contentsline {chapter}{\numberline {II}Marco teórico}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Antecedentes}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Bases conceptuales}{4}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Afluencia mensual y serie temporal}{4}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Variables internas y externas}{4}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Métodos de referencia y aprendizaje automático}{5}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Validación temporal y fuga de información}{5}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Medidas de error}{5}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Alcance de la inferencia}{5}{subsection.2.2.6}%
+\contentsline {chapter}{\numberline {III}Metodología}{6}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Tipo, enfoque y diseño}{6}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Unidad de análisis y conjunto de datos}{6}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Variables y operacionalización}{6}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Protocolo temporal}{6}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Modelos, comparación y métricas}{7}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Criterio de contraste}{7}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Análisis de sensibilidad e incertidumbre}{7}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Reproducibilidad y ética}{8}{section.3.8}%
+\contentsline {chapter}{\numberline {IV}Diseño y desarrollo de la experimentación}{9}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Contexto del experimento}{9}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Objetivo experimental}{9}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Ubicación e implementación del experimento}{9}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Descripción y auditoría del dataset}{9}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Trazabilidad documental de las fuentes}{9}{subsection.4.4.1}%
+\contentsline {section}{\numberline {4.5}Preparación e ingeniería de características}{10}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Prevención de fuga de información}{11}{section.4.6}%
+\contentsline {section}{\numberline {4.7}División temporal y validación progresiva}{11}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Modelos evaluados}{11}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Configuración de los ocho experimentos}{11}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Métricas de evaluación}{12}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Procedimiento de ejecución}{12}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Resultados obtenidos}{12}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Comparación entre variables internas y externas}{13}{section.4.13}%
+\contentsline {section}{\numberline {4.14}Sensibilidad al periodo pandémico e incertidumbre}{14}{section.4.14}%
+\contentsline {section}{\numberline {4.15}Interpretación científica}{14}{section.4.15}%
+\contentsline {section}{\numberline {4.16}Limitaciones y amenazas a la validez}{15}{section.4.16}%
+\contentsline {section}{\numberline {4.17}Conclusiones del experimento}{15}{section.4.17}%
+\contentsline {chapter}{Conclusiones}{16}{section*.31}%
+\contentsline {chapter}{Referencias}{17}{section*.33}%
+\contentsline {chapter}{Anexo A. Matriz de consistencia}{19}{section*.34}%
+\contentsline {chapter}{Anexo B. Reproducibilidad del experimento}{20}{section*.35}%
+\contentsline {chapter}{Anexo C. Alcance de las fuentes externas}{21}{section*.36}%

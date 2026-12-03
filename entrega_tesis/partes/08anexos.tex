@@ -1,0 +1,67 @@
+﻿\renewcommand{\thetable}{A\arabic{table}}\setcounter{table}{0}
+\clearpage\phantomsection
+\begin{landscape}
+\begin{center}\bfseries Anexo A. Matriz de consistencia\end{center}
+\addcontentsline{toc}{chapter}{Anexo A. Matriz de consistencia}
+\addcontentsline{lan}{annex}{Anexo A. Matriz de consistencia}
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{1.5cm}p{5.5cm}p{5.7cm}p{5.0cm}p{5.4cm}@{}}
+\caption{Correspondencia entre preguntas, objetivos y evidencias}\label{tab:matriz-nueva}\\
+\toprule
+\textbf{Nivel} & \textbf{Pregunta} & \textbf{Objetivo} & \textbf{Indicador} & \textbf{Evidencia}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nivel} & \textbf{Pregunta} & \textbf{Objetivo} & \textbf{Indicador} & \textbf{Evidencia}\\
+\midrule
+\endhead
+General & ¿En qué medida las variables externas mejoran el pronóstico mensual frente al historial? & Evaluar el aporte de variables externas con modelos de aprendizaje automático y referencias estadísticas. & Cambio de MAE, RMSE, WAPE y MASE en los mismos meses. & Comparación E02--E08 frente a E01 y mejor modelo global.\\
+E1 & ¿Qué calidad y cobertura tiene el conjunto consolidado? & Auditar continuidad, ceros y procedencia. & Meses, duplicados, nulos e incidencias. & \texttt{outputs/01\_auditoria} y CSV consolidado.\\
+E2 & ¿Cómo realizar una comparación sin fuga temporal? & Implementar ocho configuraciones y validación progresiva. & Corte $t-2$, 48 meses de validación y 24 de evaluación. & \texttt{2\_train.py}, catálogo y predicciones individuales.\\
+E3 & ¿Qué fuentes externas reducen el error en el mismo algoritmo? & Cuantificar las diferencias emparejadas frente al historial. & Diferencia de MAE y porcentaje por grupo. & \texttt{aporte\_variables\_vs\_historial.csv}.\\
+E4 & ¿Cuál es el mejor resultado global y cuáles son sus límites? & Interpretar ETS y Ridge E06 con sus amenazas a la validez. & MAE global, errores mensuales y advertencias de datos. & Métricas, gráficos, informe y conclusiones.\\
+\bottomrule
+\end{longtable}
+\noindent\textit{Nota.} La comparación responde a precisión predictiva, no a causalidad ni a mejora institucional demostrada.
+\endgroup
+\end{landscape}
+
+\renewcommand{\thetable}{B\arabic{table}}\setcounter{table}{0}
+\clearpage\phantomsection
+\begin{center}\bfseries Anexo B. Reproducibilidad del experimento\end{center}
+\addcontentsline{toc}{chapter}{Anexo B. Reproducibilidad del experimento}
+\addcontentsline{lan}{annex}{Anexo B. Reproducibilidad del experimento}
+
+El proyecto conserva \texttt{experimentacion/1\_setup\_data.py}, \texttt{experimentacion/2\_train.py}, \texttt{experimentacion/requirements.txt} y \texttt{experimentacion/README.md}. El CSV consolidado y las salidas auditadas están en \texttt{experimentacion/data/} y \texttt{experimentacion/outputs/}. \texttt{trazabilidad\_fuentes.csv} registra la procedencia y los pendientes por columna. \texttt{metricas\_modelos.csv} ofrece todas las combinaciones, no solo las seleccionadas en la tabla principal; \texttt{predicciones\_todas.csv} permite examinar cada mes; \texttt{incidencias\_dataset.csv} documenta las advertencias; y \texttt{sensibilidad\_pandemia.csv} e \texttt{incertidumbre\_comparaciones.csv} contienen los controles complementarios.
+
+La reproducción exige verificar la misma copia de datos por SHA-256, instalar las versiones indicadas y ejecutar los scripts en el orden documentado. La coincidencia de dos hashes normalizados de predicciones en Windows respalda la repetibilidad observada; no sustituye una ejecución independiente en otro sistema operativo.
+
+\renewcommand{\thetable}{C\arabic{table}}\setcounter{table}{0}
+\clearpage\phantomsection
+\begin{center}\bfseries Anexo C. Alcance de las fuentes externas\end{center}
+\addcontentsline{toc}{chapter}{Anexo C. Alcance de las fuentes externas}
+\addcontentsline{lan}{annex}{Anexo C. Alcance de las fuentes externas}
+
+\begin{table}[H]
+\centering
+\caption{Tratamiento temporal y advertencias de las fuentes}
+\label{tab:anexo-fuentes}
+\begingroup\small
+\begin{tabular}{@{}p{3.3cm}p{3.4cm}p{7.5cm}@{}}
+\toprule
+\textbf{Grupo} & \textbf{Uso en el modelo} & \textbf{Advertencia}\\
+\midrule
+Visitas internas & Rezago de al menos dos meses & Equivalencia histórica Parque--Explanada pendiente.\\
+Clima & Rezago de dos meses & Precipitación de febrero de 2022 requiere cotejo.\\
+Economía & Rezago de dos meses & Disponibilidad histórica real no verificada.\\
+Calendario & Mes objetivo & Solo festividades conocidas con anticipación.\\
+Otros atractivos & Rezago de dos meses & Interpretación asociativa, sin causalidad.\\
+Aeropuerto & Rezago de dos meses & Parte de los datos recientes exige cotejo documental.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\par\vspace{0.25\baselineskip}
+\begin{minipage}{0.98\textwidth}\footnotesize\textit{Nota.} El supuesto de dos meses se aplicó de modo uniforme en la simulación, sin afirmar que todas las fuentes fueron publicadas exactamente con ese retraso.\end{minipage}
+\end{table}

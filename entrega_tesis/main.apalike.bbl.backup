@@ -1,0 +1,93 @@
+\begin{thebibliography}{}
+
+\bibitem[Bejarano et~al., 2022]{bejarano2022perusil}
+Bejarano, G., Huamani-Malca, J., Cerna-Herrera, F., Alva-Manchego, F., and
+  Rivas, P. (2022).
+\newblock {PeruSIL}: A framework to build a continuous peruvian sign language
+  interpretation dataset.
+\newblock In {\em Proceedings of the 10th Workshop on the Representation and
+  Processing of Sign Languages}, pages 1--8. European Language Resources
+  Association.
+\newblock \url{https://aclanthology.org/2022.signlang-1.1/}.
+
+\bibitem[Brooke, 1996]{brooke1996sus}
+Brooke, J. (1996).
+\newblock {SUS}: A quick and dirty usability scale.
+\newblock In Jordan, P.~W., Thomas, B., Weerdmeester, B.~A., and McClelland,
+  I.~L., editors, {\em Usability Evaluation in Industry}. Taylor and Francis.
+\newblock
+  \url{https://hci-studies.org/methods-and-measures/downloads/SUS_Brooke1996.pdf}.
+
+\bibitem[Esselink et~al., 2024]{esselink2024healthcare}
+Esselink, L., Roelofsen, F., Dotlacil, J., Mende-Gillings, S., De~Meulder, M.,
+  Sijm, N., and Smeijers, A. (2024).
+\newblock Exploring automatic text-to-sign translation in a healthcare setting.
+\newblock {\em Universal Access in the Information Society}, 23:35--57.
+\newblock \url{https://doi.org/10.1007/s10209-023-01042-6}.
+
+\bibitem[{Gamarra Ramos} and {Atencio Torres}, 2018]{gamarra2018transformacion}
+{Gamarra Ramos}, G.~P. and {Atencio Torres}, C.~E. (2018).
+\newblock Transformación de lenguaje natural en español a lengua de señas
+  peruana.
+\newblock In {\em 16th LACCEI International Multi-Conference for Engineering,
+  Education, and Technology}.
+\newblock Trabajo en desarrollo.
+  \url{https://www.laccei.org/LACCEI2018-Lima/work_in_progress/WP343.pdf}.
+
+\bibitem[{Garcia Romero}, 2023]{garcia2023kinesika}
+{Garcia Romero}, E.~Y. (2023).
+\newblock Uso de la aplicación kinesika para optimizar la comunicación
+  bidireccional de personas con discapacidad auditiva de 14 a 38 años del
+  proyecto centro de jóvenes y empleo inclusivo de la asociación kallpa,
+  cusco 2022.
+\newblock Tesis de licenciatura, Universidad Nacional de San Antonio Abad del
+  Cusco.
+\newblock
+  \url{https://repositorio.unsaac.edu.pe/bitstream/handle/20.500.12918/7980/253T20230538_TC.pdf}.
+
+\bibitem[{Hernández Sampieri} and {Mendoza Torres}, 2023]{sampieri}
+{Hernández Sampieri}, R. and {Mendoza Torres}, C.~P. (2023).
+\newblock {\em Metodología de la investigación: las rutas cuantitativa,
+  cualitativa y mixta}.
+\newblock McGraw-Hill Interamericana, Ciudad de México, 2 edition.
+
+\bibitem[{Raico Morales}, 2024]{raico2024rasgos}
+{Raico Morales}, G. (2024).
+\newblock Análisis de los rasgos distintivos en la lengua de señas peruana
+  (lsp).
+\newblock {\em Lengua y Sociedad}, 23(1).
+\newblock \url{https://doi.org/10.15381/lengsoc.v23i1.27309}.
+
+\bibitem[Rastgoo et~al., 2024]{rastgoo2024survey}
+Rastgoo, R., Kiani, K., Escalera, S., Athitsos, V., and Sabokrou, M. (2024).
+\newblock A survey on recent advances in sign language production.
+\newblock {\em Expert Systems with Applications}, 243:122846.
+\newblock \url{https://doi.org/10.1016/j.eswa.2023.122846}.
+
+\bibitem[{Sevilla-Gonzalez} et~al., 2020]{sevilla2020sus}
+{Sevilla-Gonzalez}, M. D.~R., {Moreno Loaeza}, L., {Lazaro-Carrera}, L.~S.,
+  {Bourguet Ramirez}, B., {Vázquez Rodríguez}, A., {Peralta-Pedrero}, M.~L.,
+  and {Almeda-Valdes}, P. (2020).
+\newblock Spanish version of the system usability scale for the assessment of
+  electronic tools: Development and validation.
+\newblock {\em JMIR Human Factors}, 7(4):e21161.
+\newblock \url{https://doi.org/10.2196/21161}.
+
+\bibitem[Wasserroth et~al., 2025]{wasserroth2025avatar}
+Wasserroth, F., Avramidis, E., Czehmann, V., Kojic, T., Nunnari, F., and
+  Möller, S. (2025).
+\newblock Evaluation of a sign language avatar on comprehensibility, user
+  experience and acceptability.
+\newblock In {\em ACM International Conference on Intelligent Virtual Agents}.
+  ACM.
+\newblock
+  \url{https://www.dfki.de/en/web/research/projects-and-publications/publication/16090}.
+
+\bibitem[Wolfe et~al., 2022]{wolfe2022representation}
+Wolfe, R., McDonald, J.~C., Hanke, T., Ebling, S., Van~Landuyt, D., Picron, F.,
+  Krausneker, V., Efthimiou, E., Fotinea, S.-E., and Braffort, A. (2022).
+\newblock Sign language avatars: A question of representation.
+\newblock {\em Information}, 13(4):206.
+\newblock \url{https://doi.org/10.3390/info13040206}.
+
+\end{thebibliography}

@@ -1,0 +1,26 @@
+﻿\chapter*{Resumen}
+\phantomsection\addcontentsline{toc}{chapter}{Resumen}
+
+Esta investigación evaluó si incorporar variables externas mejora el pronóstico de visitas mensuales a Saqsaywaman frente al uso exclusivo del historial. Se empleó un conjunto consolidado de 210 meses, de enero de 2009 a junio de 2026, con registros de visitas, clima, economía, calendario, otros atractivos y transporte aéreo. La comparación se realizó sobre los mismos meses y con el mismo algoritmo.
+
+Se entrenó inicialmente con 2009--2019, se seleccionaron configuraciones mediante validación progresiva en 2020--2023 y se evaluaron retrospectivamente 24 meses de 2024--2025. Los datos de 2026 se reservaron para revisión descriptiva. Para simular disponibilidad, las variables observacionales y las etiquetas se limitaron hasta dos meses antes del mes pronosticado. Se compararon ocho conjuntos de variables y siete tipos de modelos mediante MAE, RMSE, WAPE y MASE.
+
+Ridge con pasajeros del aeropuerto, seleccionado en validación, alcanzó un MAE retrospectivo de 9\,176,04 visitas: una reducción de 4,21\% frente a Ridge con solo historial. Sin embargo, ETS con historial obtuvo el menor MAE global, 7\,657,29. Por tanto, el aporte de variables externas fue moderado y dependió del algoritmo y del grupo de variables; no se observó una mejora general. La evaluación fue retrospectiva y supone una disponibilidad de datos que aún requiere cotejo documental.
+
+La selección de Ridge con aeropuerto se mantuvo al excluir los meses con cero y al considerar solo 2022--2023. No obstante, el intervalo de bloques al 95\% de su ganancia frente al historial incluyó cero; la reducción se interpreta como descriptiva y no como superioridad estadísticamente concluyente.
+
+\noindent\textbf{Palabras clave:} Pronóstico turístico, Aprendizaje automático, Series temporales, Variables externas, Saqsaywaman.
+
+\clearpage
+\chapter*{Abstract}
+\phantomsection\addcontentsline{toc}{chapter}{Abstract}
+
+This study evaluated whether external variables improve monthly visits forecasts for Saqsaywaman compared with using visitor history alone. A consolidated dataset covering 210 months from January 2009 to June 2026 combined visits with climate, economic, calendar, other-site, and air-transport variables. Comparisons used the same algorithm and months.
+
+Initial training covered 2009--2019, expanding-window validation covered 2020--2023, and 24 months in 2024--2025 were assessed retrospectively. Data from 2026 were used only descriptively. Observed predictors and training labels were limited to information two months before each target month. Eight feature configurations and seven model types were assessed using MAE, RMSE, WAPE, and MASE.
+
+Ridge with airport passengers, selected during validation, achieved a retrospective MAE of 9,176.04 visits, 4.21\% lower than Ridge with visitor history alone. However, history-only ETS produced the lowest overall MAE, 7,657.29. Thus, the benefit of external variables was modest and depended on the model and feature group; no general improvement was observed. The evaluation was retrospective, and assumed data availability still requires documentary verification.
+
+Ridge with airport passengers remained the selected machine-learning configuration after excluding zero-visit months and when considering only 2022--2023. Nevertheless, the 95\% block-bootstrap interval for its gain over the historical configuration included zero; the reduction is therefore interpreted descriptively rather than as conclusive statistical superiority.
+
+\noindent\textbf{Keywords:} Tourism forecasting, Machine learning, Time series, External variables, Saqsaywaman.

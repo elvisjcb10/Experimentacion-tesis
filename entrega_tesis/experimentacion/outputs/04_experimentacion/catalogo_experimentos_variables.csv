@@ -1,0 +1,177 @@
+experimento,descripcion,variable_modelada,n_variables,disponibilidad
+E01_historial,Solo historial de visitantes,total_lag2,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,total_lag3,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,total_lag6,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,total_lag12,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,total_lag14,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,visitantes_nacionales_lag2,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,visitantes_extranjeros_lag2,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,media_movil_3,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,media_movil_12,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,desviacion_movil_3,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,desviacion_movil_12,13,t-2 o anterior
+E01_historial,Solo historial de visitantes,mes_sin,13,t
+E01_historial,Solo historial de visitantes,mes_cos,13,t
+E02_clima,Historial + clima rezagado,total_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,total_lag3,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,total_lag6,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,total_lag12,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,total_lag14,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,visitantes_nacionales_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,visitantes_extranjeros_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,media_movil_3,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,media_movil_12,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,desviacion_movil_3,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,desviacion_movil_12,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,mes_sin,20,t
+E02_clima,Historial + clima rezagado,mes_cos,20,t
+E02_clima,Historial + clima rezagado,temperatura_media_c_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,temperatura_max_media_c_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,temperatura_min_media_c_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,humedad_pct_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,viento_ms_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,precipitacion_mm_lag2,20,t-2 o anterior
+E02_clima,Historial + clima rezagado,dias_lluviosos_lag2,20,t-2 o anterior
+E03_economia,Historial + economía rezagada,total_lag2,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,total_lag3,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,total_lag6,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,total_lag12,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,total_lag14,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,visitantes_nacionales_lag2,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,visitantes_extranjeros_lag2,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,media_movil_3,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,media_movil_12,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,desviacion_movil_3,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,desviacion_movil_12,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,mes_sin,15,t
+E03_economia,Historial + economía rezagada,mes_cos,15,t
+E03_economia,Historial + economía rezagada,tipo_cambio_pen_usd_lag2,15,t-2 o anterior
+E03_economia,Historial + economía rezagada,inflacion_lima_pct_lag2,15,t-2 o anterior
+E04_calendario,Historial + calendario conocido,total_lag2,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,total_lag3,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,total_lag6,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,total_lag12,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,total_lag14,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,visitantes_nacionales_lag2,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,visitantes_extranjeros_lag2,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,media_movil_3,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,media_movil_12,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,desviacion_movil_3,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,desviacion_movil_12,20,t-2 o anterior
+E04_calendario,Historial + calendario conocido,mes_sin,20,t
+E04_calendario,Historial + calendario conocido,mes_cos,20,t
+E04_calendario,Historial + calendario conocido,dias_mes,20,t
+E04_calendario,Historial + calendario conocido,dias_fin_semana,20,t
+E04_calendario,Historial + calendario conocido,dias_semana_santa,20,t
+E04_calendario,Historial + calendario conocido,mes_inti_raymi,20,t
+E04_calendario,Historial + calendario conocido,mes_fiestas_patrias,20,t
+E04_calendario,Historial + calendario conocido,feriados_nacionales,20,t
+E04_calendario,Historial + calendario conocido,feriados_entre_semana,20,t
+E05_otros_sitios,Historial + otros atractivos rezagados,total_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,total_lag3,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,total_lag6,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,total_lag12,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,total_lag14,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitantes_nacionales_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitantes_extranjeros_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,media_movil_3,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,media_movil_12,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,desviacion_movil_3,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,desviacion_movil_12,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,mes_sin,20,t
+E05_otros_sitios,Historial + otros atractivos rezagados,mes_cos,20,t
+E05_otros_sitios,Historial + otros atractivos rezagados,visitas_ollantaytambo_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitas_pisaq_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitas_moray_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitas_raqchi_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitas_machu_picchu_ciudad_inka_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitas_tipon_lag2,20,t-2 o anterior
+E05_otros_sitios,Historial + otros atractivos rezagados,visitas_pikillaqta_lag2,20,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,total_lag2,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,total_lag3,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,total_lag6,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,total_lag12,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,total_lag14,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,visitantes_nacionales_lag2,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,visitantes_extranjeros_lag2,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,media_movil_3,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,media_movil_12,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,desviacion_movil_3,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,desviacion_movil_12,14,t-2 o anterior
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,mes_sin,14,t
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,mes_cos,14,t
+E06_aeropuerto,Historial + pasajeros de aeropuerto rezagados,pasajeros_aeropuerto_total_lag2,14,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,total_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,total_lag3,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,total_lag6,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,total_lag12,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,total_lag14,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitantes_nacionales_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitantes_extranjeros_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,media_movil_3,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,media_movil_12,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,desviacion_movil_3,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,desviacion_movil_12,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,mes_sin,37,t
+E07_externas,Historial + todas las variables externas disponibles,mes_cos,37,t
+E07_externas,Historial + todas las variables externas disponibles,temperatura_media_c_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,temperatura_max_media_c_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,temperatura_min_media_c_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,humedad_pct_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,viento_ms_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,precipitacion_mm_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,dias_lluviosos_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,tipo_cambio_pen_usd_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,inflacion_lima_pct_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,dias_mes,37,t
+E07_externas,Historial + todas las variables externas disponibles,dias_fin_semana,37,t
+E07_externas,Historial + todas las variables externas disponibles,dias_semana_santa,37,t
+E07_externas,Historial + todas las variables externas disponibles,mes_inti_raymi,37,t
+E07_externas,Historial + todas las variables externas disponibles,mes_fiestas_patrias,37,t
+E07_externas,Historial + todas las variables externas disponibles,feriados_nacionales,37,t
+E07_externas,Historial + todas las variables externas disponibles,feriados_entre_semana,37,t
+E07_externas,Historial + todas las variables externas disponibles,visitas_ollantaytambo_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitas_pisaq_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitas_moray_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitas_raqchi_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitas_machu_picchu_ciudad_inka_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitas_tipon_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,visitas_pikillaqta_lag2,37,t-2 o anterior
+E07_externas,Historial + todas las variables externas disponibles,pasajeros_aeropuerto_total_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,total_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,total_lag3,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,total_lag6,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,total_lag12,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,total_lag14,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitantes_nacionales_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitantes_extranjeros_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,media_movil_3,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,media_movil_12,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,desviacion_movil_3,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,desviacion_movil_12,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,mes_sin,37,t
+E08_seleccion,E07 con selección interna de 10 características,mes_cos,37,t
+E08_seleccion,E07 con selección interna de 10 características,temperatura_media_c_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,temperatura_max_media_c_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,temperatura_min_media_c_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,humedad_pct_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,viento_ms_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,precipitacion_mm_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,dias_lluviosos_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,tipo_cambio_pen_usd_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,inflacion_lima_pct_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,dias_mes,37,t
+E08_seleccion,E07 con selección interna de 10 características,dias_fin_semana,37,t
+E08_seleccion,E07 con selección interna de 10 características,dias_semana_santa,37,t
+E08_seleccion,E07 con selección interna de 10 características,mes_inti_raymi,37,t
+E08_seleccion,E07 con selección interna de 10 características,mes_fiestas_patrias,37,t
+E08_seleccion,E07 con selección interna de 10 características,feriados_nacionales,37,t
+E08_seleccion,E07 con selección interna de 10 características,feriados_entre_semana,37,t
+E08_seleccion,E07 con selección interna de 10 características,visitas_ollantaytambo_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitas_pisaq_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitas_moray_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitas_raqchi_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitas_machu_picchu_ciudad_inka_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitas_tipon_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,visitas_pikillaqta_lag2,37,t-2 o anterior
+E08_seleccion,E07 con selección interna de 10 características,pasajeros_aeropuerto_total_lag2,37,t-2 o anterior

@@ -1,0 +1,204 @@
+﻿\clearpage
+\chapter{Diseño y desarrollo de la experimentación}
+
+\section{Contexto del experimento}
+
+El experimento se ejecutó para comprobar si las fuentes externas aportan precisión al pronóstico de visitas mensuales a Saqsaywaman. La comparación enfrenta cada grupo de variables con el historial de visitas, manteniendo el mismo algoritmo y las mismas fechas. El estudio no identifica efectos causales ni evalúa decisiones institucionales.
+
+\section{Objetivo experimental}
+
+Se buscó medir el cambio en MAE, RMSE, WAPE y MASE al incorporar clima, economía, calendario, visitas a otros atractivos o pasajeros del aeropuerto. También se comparó el mejor modelo de aprendizaje automático elegido durante validación con referencias estadísticas entrenadas sobre el historial.
+
+\section{Ubicación e implementación del experimento}
+
+El experimento se conserva en la carpeta \texttt{experimentacion/} adjunta al proyecto de tesis. \texttt{1\_setup\_data.py} descarga o valida el CSV público; \texttt{2\_train.py} audita, construye características, entrena y exporta resultados. \texttt{README.md} documenta su ejecución y \texttt{requirements.txt} fija las dependencias. Las ocho carpetas de \texttt{outputs/} reúnen auditoría, análisis descriptivo, correlaciones, métricas, predicciones, importancia de variables, modelo y resumen científico.
+
+\section{Descripción y auditoría del dataset}
+
+El CSV consolidado contiene 210 observaciones mensuales y 34 columnas desde enero de 2009 hasta junio de 2026. La variable objetivo es \texttt{visitantes\_total}. No se detectaron meses faltantes, fechas duplicadas, conteos negativos no permitidos ni discrepancias entre el total y la suma de nacionales y extranjeros. El archivo registra ocho meses con cero visitas: siete entre 2020 y 2021 y febrero de 2026. Estos valores se conservaron.
+
+El conjunto completo tiene una media de 53\,082,4 y una mediana de 52\,154,5 visitas mensuales. Son cifras descriptivas de todo el archivo, incluido 2026; no se emplearon para seleccionar el modelo. El reporte de auditoría advierte, además, que 851,11 mm de precipitación en febrero de 2022 requieren cotejo; parte de los datos recientes de aeropuerto proceden de copias secundarias, y la equivalencia de las denominaciones Parque y Explanada debe confirmarse.
+
+\subsection{Trazabilidad documental de las fuentes}
+
+La Tabla~\ref{tab:exp-fuentes} distingue una fuente institucional identificada de una serie completamente trazable. La identificación de un portal oficial no demuestra por sí sola que cada valor del CSV pueda reconstruirse; para ello también se necesitan el archivo original, la fecha de descarga, el código de serie y las transformaciones. El experimento conserva el CSV y su huella, pero algunos insumos históricos no conservan todos esos elementos.
+
+\begin{table}[H]
+\centering
+\caption{Procedencia declarada y estado de verificación de las variables}
+\label{tab:exp-fuentes}
+\begingroup\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{5.0cm}p{6.0cm}@{}}
+\toprule
+\textbf{Grupo} & \textbf{Fuente declarada} & \textbf{Estado documental}\\
+\midrule
+Visitas a Saqsaywaman & MINCETUR y Ministerio de Cultura/SISMUS & Portal y metadatos oficiales identificados; equivalencia histórica Parque--Explanada pendiente.\\
+Otros atractivos & MINCETUR y compendios turísticos & Fuente institucional identificada; corresponde cotejar los archivos históricos usados.\\
+Clima & NASA POWER & Fuente declarada; no se conserva en el repositorio la consulta original completa y debe cotejarse la precipitación de febrero de 2022.\\
+Economía & BCRP & Base institucional identificada; deben anexarse los códigos exactos de las series descargadas.\\
+Calendario & Decreto Legislativo 713 y leyes 31381, 31530, 31788 y 31822 & Reglas reproducibles por fecha; se corrigió el feriado incorporado durante julio de 2023.\\
+Aeropuerto & CORPAC/MINCETUR y reportes secundarios & Cobertura completa del total hasta 2025; parte de 2020--2025 exige cotejo con tablas oficiales originales.\\
+Auxiliares & Compendios y reportes regionales & Cobertura solo hasta 2019; se auditaron y no ingresaron a las configuraciones finales.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Serie mensual de visitas del conjunto consolidado}
+\label{fig:exp-serie}
+\includegraphics[width=0.97\textwidth]{experimentacion/outputs/02_eda/serie_historica_visitantes.png}
+\par\vspace{0.25\baselineskip}
+\begin{minipage}{0.97\textwidth}\footnotesize\textit{Nota.} Salida de \texttt{2\_train.py}. La franja de evaluación retrospectiva se distingue en el gráfico. Los valores cero provienen del archivo consolidado.\end{minipage}
+\end{figure}
+
+La Figura~\ref{fig:exp-serie} permite apreciar cambios de nivel y la interrupción de 2020--2021. Su inspección es descriptiva y no debe confundirse con evidencia de que alguna variable externa mejora el pronóstico.
+
+\section{Preparación e ingeniería de características}
+
+Se generaron rezagos del total, nacionales y extranjeros, medias y desviaciones móviles retrospectivas, y una codificación cíclica del mes. Clima, economía, visitas a otros sitios y transporte se desplazaron dos meses. Se incorporaron en el mes objetivo únicamente características de calendario conocidas con antelación. Las columnas con cobertura parcial, como hospedajes y boletos, se auditaron sin rellenarlas artificialmente.
+
+\section{Prevención de fuga de información}
+
+Para cada mes $t$, la última etiqueta y observación permitida fue la de $t-2$. Se reconstruyó la matriz de entrenamiento con la información admisible para ese origen. El escalado y, en E08, la selección de diez características se ajustaron dentro de cada ventana. El pronóstico ingenuo utilizó el mismo mes del año previo, ya conocido para ese corte. El retraso $t-2$ es un supuesto de simulación: no valida por sí mismo la fecha histórica de publicación de cada fuente.
+
+\section{División temporal y validación progresiva}
+
+El entrenamiento inicial abarcó 2009--2019. La validación con ventana expansiva produjo 48 pronósticos mensuales en 2020--2023. La evaluación retrospectiva produjo 24 pronósticos en 2024--2025. Los seis meses de 2026 se excluyeron de selección y evaluación. No hubo división aleatoria. Como 2024--2025 se había inspeccionado durante el desarrollo, sus métricas no constituyen una prueba prospectiva independiente.
+
+\section{Modelos evaluados}
+
+Se utilizaron ingenuo estacional, ETS, SARIMA y SARIMAX como referencias estadísticas, y Ridge, Random Forest y XGBoost como alternativas de aprendizaje automático. SARIMAX se examinó con clima rezagado y un control SARIMA sobre ventana comparable. XGBoost se ejecutó en CPU. El catálogo de resultados contiene 29 combinaciones de algoritmo y configuración por fase, porque no todos los modelos admiten las mismas entradas.
+
+\section{Configuración de los ocho experimentos}
+
+\begin{table}[H]
+\centering
+\caption{Configuraciones de variables del experimento}
+\label{tab:exp-config}
+\begingroup\small
+\begin{tabular}{@{}p{1.5cm}p{12.9cm}@{}}
+\toprule
+\textbf{Código} & \textbf{Variables empleadas}\\
+\midrule
+E01 & Historial de visitas.\\
+E02 & Historial y clima rezagado.\\
+E03 & Historial y economía rezagada.\\
+E04 & Historial y calendario conocido.\\
+E05 & Historial y visitas rezagadas a otros atractivos.\\
+E06 & Historial y pasajeros rezagados del aeropuerto de Cusco.\\
+E07 & Historial y todos los grupos externos disponibles.\\
+E08 & E07 con selección interna de diez características.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\par\vspace{0.25\baselineskip}
+\begin{minipage}{0.98\textwidth}\footnotesize\textit{Nota.} E01 es la referencia para calcular el aporte externo dentro del mismo algoritmo. La composición exacta se conserva en \texttt{catalogo\_experimentos\_variables.csv}.\end{minipage}
+\end{table}
+
+La Tabla~\ref{tab:exp-config} separa las fuentes para que un cambio de error pueda asociarse descriptivamente a un grupo. E07 comprueba la combinación general y E08 examina una selección hecha únicamente dentro del entrenamiento.
+
+\section{Métricas de evaluación}
+
+El \abbr{MAE}, en visitas, fue el criterio principal de selección. \abbr{RMSE} mostró la sensibilidad a errores grandes; \abbr{WAPE} expresó el error total en relación con las visitas observadas; y \abbr{MASE} utilizó una escala estacional construida con información disponible en cada origen. Se registraron también observaciones evaluadas, variables, tiempos de ajuste y estados de ejecución. Las fórmulas constan en el capítulo de metodología.
+
+\section{Procedimiento de ejecución}
+
+Primero se validó el archivo mediante tamaño, esquema, fechas, continuidad, suma de categorías y SHA-256. Después se exportaron controles de calidad y gráficos exploratorios. Se construyeron características y se repitieron los ajustes para cada origen de validación y evaluación. La configuración de aprendizaje automático con menor MAE de validación quedó seleccionada antes de resumir el periodo 2024--2025.
+
+La ejecución auditada se realizó en Windows con Python 3.12.10 y dependencias fijadas. El código produjo 2\,088 ajustes y predicciones con estado correcto. Dos ejecuciones de verificación tardaron 94,4 y 83,1 segundos, con un pico máximo de 350,2 MiB, y generaron el mismo hash normalizado de predicciones y de los dos controles complementarios. El detalle se conserva en \texttt{verificacion\_reproducibilidad.csv}. La ejecución en Ubuntu permanece sin verificar.
+
+\section{Resultados obtenidos}
+
+La configuración de aprendizaje automático elegida en validación fue Ridge con E06, cuyo MAE en 2020--2023 fue 15\,391,32 visitas. En la evaluación retrospectiva obtuvo 9\,176,04. La menor cifra de MAE entre todas las configuraciones evaluadas en 2024--2025 correspondió a ETS con solo historial: 7\,657,29. La Tabla~\ref{tab:exp-resultados} compara los resultados principales sobre los mismos 24 meses.
+
+\begin{table}[H]
+\centering
+\caption{Resultados retrospectivos de 2024--2025}
+\label{tab:exp-resultados}
+\begingroup\small
+\begin{tabular}{@{}p{5.8cm}rrrr@{}}
+\toprule
+\textbf{Configuración} & \textbf{MAE} & \textbf{RMSE} & \textbf{WAPE \%} & \textbf{MASE}\\
+\midrule
+ETS, E01 historial & 7\,657,29 & 8\,869,83 & 9,68 & 0,476\\
+Ridge, E06 aeropuerto & 9\,176,04 & 12\,122,26 & 11,60 & 0,572\\
+Ridge, E03 economía & 9\,480,72 & 12\,228,32 & 11,99 & 0,591\\
+Ridge, E01 historial & 9\,579,23 & 12\,503,85 & 12,11 & 0,598\\
+Ridge, E04 calendario & 9\,588,16 & 12\,873,60 & 12,12 & 0,599\\
+Ridge, E07 externas & 9\,629,53 & 12\,834,17 & 12,18 & 0,601\\
+Ridge, E05 otros sitios & 9\,650,11 & 12\,379,71 & 12,20 & 0,601\\
+Ridge, E02 clima & 9\,708,65 & 12\,776,19 & 12,28 & 0,606\\
+Ridge, E08 selección & 11\,630,71 & 14\,562,47 & 14,71 & 0,722\\
+\bottomrule
+\end{tabular}
+\endgroup
+\par\vspace{0.25\baselineskip}
+\begin{minipage}{0.98\textwidth}\footnotesize\textit{Nota.} Valores redondeados de \texttt{metricas\_modelos.csv}; $n=24$ para cada fila. MAE y RMSE se expresan en visitas. El listado completo incluye los restantes algoritmos.\end{minipage}
+\end{table}
+
+La Figura~\ref{fig:exp-pred} muestra los valores reales y las predicciones del Ridge E06 seleccionado. Las diferencias son visibles en varios meses, por lo que la media de error no describe por completo su comportamiento temporal.
+
+\begin{figure}[H]
+\centering
+\caption{Visitas reales y previstas por Ridge con aeropuerto, 2024--2025}
+\label{fig:exp-pred}
+\includegraphics[width=0.97\textwidth]{experimentacion/outputs/05_predicciones/reales_vs_prediccion_ml.png}
+\par\vspace{0.25\baselineskip}
+\begin{minipage}{0.97\textwidth}\footnotesize\textit{Nota.} Salida de \texttt{2\_train.py}; la configuración E06 se eligió con la validación 2020--2023.\end{minipage}
+\end{figure}
+
+\section{Comparación entre variables internas y externas}
+
+Dentro de Ridge, E06 redujo el MAE en 403,19 visitas respecto de E01, equivalente a 4,21\%. E03 lo redujo en 98,51 visitas, equivalente a 1,03\%. Calendario, clima, otros atractivos, la combinación de todas las externas y la selección E08 no mejoraron a Ridge con historial en esos 24 meses. El signo y la magnitud de estos cambios pertenecen a esa comparación emparejada y no a todos los algoritmos.
+
+La comparación con ETS responde a otra pregunta: cuál fue el menor error global entre los métodos incluidos. ETS obtuvo un MAE 1\,518,75 visitas menor que Ridge E06. Esa diferencia no puede atribuirse únicamente al grupo de variables, porque también cambia el algoritmo. La superioridad global del histórico ETS impide concluir que el uso de variables externas sea generalmente ventajoso.
+
+\section{Sensibilidad al periodo pandémico e incertidumbre}
+
+La selección de Ridge E06 no cambió en los escenarios de sensibilidad. Con los 48 meses de 2020--2023 obtuvo un MAE de 15\,391,32; al excluir los siete meses con cero, 11\,438,91 sobre 41 meses; y en 2022--2023, 10\,498,47 sobre 24 meses. Por tanto, la elección no dependió exclusivamente de incluir los cierres, aunque los niveles de error sí variaron entre periodos.
+
+\begin{table}[H]
+\centering
+\caption{Sensibilidad de la selección de aprendizaje automático}
+\label{tab:exp-sensibilidad}
+\begingroup\small
+\begin{tabular}{@{}p{5.5cm}rllr@{}}
+\toprule
+\textbf{Escenario} & \textbf{$n$} & \textbf{Configuración} & \textbf{Modelo} & \textbf{MAE}\\
+\midrule
+Validación completa 2020--2023 & 48 & E06 aeropuerto & Ridge & 15\,391,32\\
+Sin meses con cero & 41 & E06 aeropuerto & Ridge & 11\,438,91\\
+Recuperación 2022--2023 & 24 & E06 aeropuerto & Ridge & 10\,498,47\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+La ganancia media de Ridge E06 frente a Ridge E01 fue 403,19 visitas y ocurrió en 14 de 24 meses. El intervalo de bloques al 95\% fue de $-854,35$ a 1\,698,00 visitas; incluyó cero. La prueba de Wilcoxon produjo $p=0,643$ sin ajuste y $p_{Holm}=1,000$. Para Ridge E03, la ganancia fue 98,51 visitas y también resultó compatible con cero. Ninguna comparación externa conservó significancia al 5\% después del ajuste dentro de su algoritmo. En consecuencia, los porcentajes de mejora se interpretan como diferencias descriptivas observadas, no como evidencia concluyente de superioridad.
+
+Los resultados completos se conservan en \texttt{sensibilidad\_pandemia.csv} e \texttt{incertidumbre\_comparaciones.csv}. El intervalo de bloques reconoce dependencia local entre meses, pero su precisión continúa limitada por las 24 observaciones de evaluación.
+
+\section{Interpretación científica}
+
+Los resultados apoyan un aporte predictivo moderado del transporte aéreo dentro de Ridge y, en menor grado, de la economía. La ganancia no se mantuvo al añadir indiscriminadamente todas las fuentes. Tampoco autoriza a explicar causalmente las visitas mediante pasajeros, clima o precios. La Figura~\ref{fig:exp-errores} muestra errores de distinto signo y magnitud durante la evaluación; conviene examinar meses concretos antes de convertir un pronóstico en una decisión operativa.
+
+\begin{figure}[H]
+\centering
+\caption{Errores mensuales de Ridge con aeropuerto en la evaluación retrospectiva}
+\label{fig:exp-errores}
+\includegraphics[width=0.97\textwidth]{experimentacion/outputs/05_predicciones/errores_mensuales_ml.png}
+\par\vspace{0.25\baselineskip}
+\begin{minipage}{0.97\textwidth}\footnotesize\textit{Nota.} Error con signo igual a visitas reales menos previstas. Salida de \texttt{2\_train.py}; las barras no representan intervalos de confianza.\end{minipage}
+\end{figure}
+
+\section{Limitaciones y amenazas a la validez}
+
+La evaluación 2024--2025 es retrospectiva y los datos ya habían sido inspeccionados; se requiere una prueba prospectiva con meses nuevos. La disponibilidad observacional $t-2$ no sustituye una auditoría de fechas de publicación. Los meses con cero se conservaron sin determinar individualmente si corresponden a cierre o a registro. También faltan verificación institucional de la equivalencia Parque--Explanada y cotejo de los datos aeroportuarios recientes y de la precipitación de febrero de 2022.
+
+No se dispone de una serie completa de conflictos sociales. Las variables de cobertura parcial no fueron completadas artificialmente. Se informó el resultado de un conjunto consolidado y de un equipo Windows; la ejecución en Ubuntu no fue comprobada. No se realizaron pruebas de significancia de las diferencias ni una evaluación del uso institucional de los pronósticos.
+
+\section{Conclusiones del experimento}
+
+El objetivo experimental se respondió de forma condicionada. Agregar pasajeros del aeropuerto mejoró la precisión de Ridge en 4,21\% respecto de Ridge con historial; la economía produjo una mejora de 1,03\%. El mejor desempeño global correspondió a ETS con historial. Por ello, el experimento no demuestra que las variables externas mejoren de forma general el pronóstico mensual de Saqsaywaman. Antes de una aplicación operativa se requiere verificar la procedencia y oportunidad de las series y contrastar el rendimiento con datos verdaderamente futuros.

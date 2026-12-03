@@ -1,0 +1,112 @@
+\usepackage[spanish]{babel}   % español
+\usepackage[utf8]{inputenc}   % acentos sin codigo
+\usepackage[margin=2.54cm,headsep=0.5cm,footskip=0.8cm]{geometry}
+\usepackage{amssymb, amsmath} % Paquetes matemáticos de la American Mathematical Society
+\usepackage{graphicx}		  % para imagenes
+\usepackage{float} 		      % para imagenes en lugar solicitado H
+\usepackage{listings}	      % para codigo fuente
+\usepackage{enumerate}        % para listas numeradas con letras
+\usepackage[backend=biber,style=apa,natbib=true,sortcites=true]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{partes/Bibliografia.bib}
+\usepackage{url}			  % referencias bibliograficas WEB
+\usepackage{ragged2e}         % alineacion de texto
+\usepackage{subcaption}	      % para imagenes multiples
+% Capítulos en romanos; apartados con numeración decimal (1.1, 1.1.1, etc.).
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\counterwithout{equation}{chapter}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{0.1pt}{0.1pt}{\normalfont\normalsize\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{0.1pt}{0.1pt}{\normalfont\normalsize\bfseries\itshape}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{0pt}{0.1pt}{0.1pt}{\normalfont\normalsize\bfseries\itshape}}
+\makeatother
+\usepackage{hyperref} 		  % para generar marcadores en el PDF ponerlo antes del \begin{document}
+\usepackage{booktabs}         % Líneas elegantes en tablas
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[toc,nomain]{glossaries}
+\newglossary[alg]{abreviaturas}{acr}{acn}{Lista de abreviaturas}
+\newglossary[slg]{simbolos}{slo}{sls}{Lista de símbolos}
+\newglossary[tlg]{terminos}{tmo}{tms}{Glosario de términos}
+\makenoidxglossaries
+\setlength{\glsdescwidth}{9cm}
+\setlength{\glspagelistwidth}{2.5cm}
+\newglossarystyle{plan3col}{%
+  \setglossarystyle{long3colheader}%
+  \renewenvironment{theglossary}{\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}}{\bottomrule\end{longtable}}%
+  \renewcommand*{\glossaryheader}{\toprule\bfseries\entryname & \bfseries\descriptionname & \bfseries\pagelistname\tabularnewline\midrule\endhead}%
+  \renewcommand*{\glsgroupskip}{}%
+}
+\newglossarystyle{plansimbolos}{%
+  \setglossarystyle{plan3col}%
+  \renewenvironment{theglossary}{\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{10.4cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}}{\bottomrule\end{longtable}}%
+}
+\input{partes/00glosarios}
+\usepackage{pdflscape}
+\usepackage{threeparttable}   % Notas al pie en tablas
+\usepackage[absolute,overlay]{textpos}
+\usepackage[most]{tcolorbox}
+\usepackage{orcidlink}
+\usepackage{csquotes}         % para uso de comillas
+\usepackage{fontawesome5}     % para poner redonditos de colores 
+\usepackage[table]{xcolor}    % tablas de colores
+
+\definecolor{procesoCafe}{HTML}{694018}
+\definecolor{metodoRojo}{HTML}{A42121}
+\definecolor{contextoVerde}{HTML}{17663B}
+\newcommand{\accion}[1]{\textcolor{procesoCafe}{#1}}
+\newcommand{\tecnologia}[1]{\textcolor{metodoRojo}{#1}}
+\newcommand{\aplicacion}[1]{\textcolor{contextoVerde}{#1}}
+\newcommand{\abbr}[1]{\glsadd{abr-#1}\hyperlink{lista-abreviaturas}{#1}}
+
+% APA 7: misma fuente legible (Computer Modern de 10 pt) y doble espacio en todo el documento.
+\AtBeginDocument{\linespread{1.6}\selectfont\raggedright\setlength{\parindent}{1.27cm}}
+
+% Índices propios del plan.
+\newfloat{algorithm}{htbp}{loa}
+\floatname{algorithm}{Algoritmo}
+\makeatletter
+\newcommand{\listofequations}{\chapter*{Índice de ecuaciones}\@starttoc{loe}}
+\newcommand{\listofannexes}{\chapter*{Índice de anexos}\@starttoc{lan}}
+\newcommand*\l@equation{\@dottedtocline{1}{1.5em}{2.3em}}
+\newcommand*\l@annex{\@dottedtocline{1}{1.5em}{2.3em}}
+\makeatother
+\newcommand{\registrarecuacion}[1]{\addcontentsline{loe}{equation}{\protect\numberline{\theequation}#1}}
+\renewcommand{\theequation}{\arabic{equation}}
+
+%para imagenes y tablas estilo APA7
+\captionsetup[figure]{labelfont={bf}, textfont={it} ,labelformat={default}, labelsep=newline, name={Figura }, justification=raggedright,singlelinecheck=false} %-----formato del caption figure
+\captionsetup[table]{labelfont={bf}, textfont={it} ,labelformat={default}, labelsep=newline, name={Tabla },justification=raggedright,singlelinecheck=false} %-----formato del caption table
+
+\hypersetup{hidelinks,
+		colorlinks=false,
+		pdfstartview=Fit,
+		breaklinks=true
+	}	%para quitar marco rojo
+
+\makeatletter
+% Los índices nativos de report usan encabezados de capítulo: igualarlos al nivel 1.
+\renewcommand*\l@chapter{\@dottedtocline{0}{0em}{2.3em}}
+\renewcommand{\@pnumwidth}{2.3em}
+\renewcommand{\@tocrmarg}{3em}
+\def\@makeschapterhead#1{{\parindent\z@\centering\normalfont\normalsize\bfseries #1\par\nobreak}}
+\def\@makechapterhead#1{{\parindent\z@\centering\normalfont\normalsize\bfseries Capítulo~\thechapter\par #1\par\nobreak}}
+% Número de página continuo, arriba a la derecha, también en la portada.
+\def\ps@plain{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\hfil\thepage}\let\@evenhead\@oddhead
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{plain}
+
+% tener espacio entre parrafos
+\setlength{\parskip}{0pt}
+% sangria de inicio de parrafo
+\setlength{\parindent}{1.27cm}

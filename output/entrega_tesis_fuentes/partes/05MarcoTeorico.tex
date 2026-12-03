@@ -1,0 +1,42 @@
+﻿\clearpage
+\chapter{Marco teórico}
+
+\section{Antecedentes}
+
+Song y Li (2008) describieron la diversidad de métodos utilizados para pronosticar demanda turística y la ausencia de un método universalmente superior. Este antecedente justifica comparar una referencia estadística con alternativas de aprendizaje automático para una serie concreta. Hyndman y Athanasopoulos (2021) explican la evaluación temporal de pronósticos y los métodos de suavizamiento y modelos autorregresivos utilizados aquí como referencias.
+
+En el contexto local, Lazo Chuquihuayta (2019) comparó redes neuronales y Box--Jenkins para visitantes extranjeros a Machu Picchu. Se trata de otro atractivo y de otra variable objetivo; sus resultados no pueden trasladarse directamente a Saqsaywaman. El Plan Maestro del parque proporciona contexto institucional sobre el flujo turístico, pero tampoco establece el rendimiento de un algoritmo (Ministerio de Cultura, 2024a).
+
+La revisión de Song et al. (2019) organiza la evolución del pronóstico turístico en métodos de series temporales, modelos econométricos y técnicas de inteligencia artificial, y destaca que la comparación con referencias sencillas sigue siendo necesaria. Estudios posteriores han incorporado dependencia entre atractivos y datos externos de distinta frecuencia. Zheng et al. (2021) modelaron conjuntamente la demanda horaria de varios atractivos, mientras que Hu et al. (2022) comprobaron el valor predictivo de información externa generada por visitantes. Estos antecedentes respaldan evaluar fuentes adicionales, pero no permiten asumir que siempre mejorarán un historial local.
+
+La pandemia introdujo cierres y cambios de nivel que rompen la regularidad de las series turísticas. Tan y Li (2026) trataron explícitamente choques y recuperación pospandemia y mostraron que el periodo de selección puede modificar el rendimiento relativo de los modelos. Por esa razón, el presente estudio no elimina silenciosamente los ceros publicados y complementa la validación principal con análisis de sensibilidad sin meses con cero y sobre 2022--2023.
+
+\section{Bases conceptuales}
+
+\subsection{Afluencia mensual y serie temporal}
+
+La afluencia mensual se operacionaliza como el número de visitas registradas para cada mes. No equivale necesariamente al número de personas únicas. Una serie temporal ordena esos conteos cronológicamente y permite examinar tendencia, estacionalidad, rupturas y valores anómalos. Los meses con cero pueden afectar tanto el ajuste como la evaluación; por eso se conservan y se documentan.
+
+\subsection{Variables internas y externas}
+
+Las variables internas proceden del propio historial de visitas: rezagos del total y de las categorías nacional y extranjera, medias y desviaciones móviles, y posición estacional del mes. Las variables externas proceden de otros procesos observados: clima, economía, otros atractivos y transporte aéreo. El calendario es una fuente externa cuyos valores pueden conocerse con anticipación. La correlación de estas variables con las visitas no prueba que las causen.
+
+\subsection{Métodos de referencia y aprendizaje automático}
+
+El pronóstico ingenuo estacional usa un valor de la misma temporada anterior. El suavizamiento exponencial ETS combina componentes de nivel, tendencia y estacionalidad. SARIMA representa dependencia temporal y estacional; SARIMAX agrega regresores externos. Estas técnicas proporcionan referencias para evaluar si la mayor complejidad se traduce en menor error (Hyndman \& Athanasopoulos, 2021).
+
+Ridge es una regresión lineal regularizada. Random Forest combina árboles de decisión y XGBoost utiliza árboles secuenciales con regularización. Estas técnicas requieren características históricas explícitas para trabajar con una serie temporal; sus resultados dependen del periodo y de la información disponible (Breiman, 2001; Chen \& Guestrin, 2016).
+
+\subsection{Validación temporal y fuga de información}
+
+En datos ordenados por fecha, una división aleatoria permitiría entrenar con observaciones posteriores a las que se intenta pronosticar. La validación progresiva repite el ajuste avanzando el origen temporal y usando solo información anterior al mes objetivo. La fuga temporal también puede ocurrir en la ingeniería de variables o en la selección de características; ambos pasos deben realizarse dentro de cada ventana de entrenamiento (Bergmeir et al., 2018; Hyndman \& Athanasopoulos, 2021).
+
+\subsection{Medidas de error}
+
+El error absoluto medio (MAE) expresa en visitas el error absoluto promedio. RMSE penaliza más los errores grandes. WAPE relaciona la suma de errores absolutos con la suma de visitas observadas y evita dividir por un mes individual con cero. MASE escala el error con el cambio estacional absoluto histórico calculado en cada origen. Comparar varios indicadores reduce la dependencia de una sola medida.
+
+\subsection{Alcance de la inferencia}
+
+Una reducción del error en una evaluación retrospectiva indica desempeño predictivo bajo ese protocolo. No demuestra causalidad, utilidad operativa ni superioridad general en meses futuros. La procedencia, oportunidad y definición de cada serie condicionan la posibilidad de aplicar el método fuera del conjunto estudiado.
+
+Las diferencias pequeñas entre errores también están sujetas a variación muestral. Cuando varios grupos de variables se comparan sobre pocos meses, una reducción puntual debe acompañarse con el número de meses favorables, un intervalo de incertidumbre y, si se informa una prueba, un ajuste por comparaciones múltiples. Estas medidas no convierten una evaluación retrospectiva en evidencia prospectiva, pero evitan interpretar como estable una diferencia compatible con cero.

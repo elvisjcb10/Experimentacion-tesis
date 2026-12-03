@@ -1,0 +1,83 @@
+﻿\clearpage
+\chapter{Metodología}
+
+\section{Tipo, enfoque y diseño}
+
+La investigación es aplicada, de enfoque cuantitativo y alcance predictivo-evaluativo. Se realizó un experimento computacional sobre registros observacionales mensuales. El diseño es no experimental y longitudinal retrospectivo: no se manipularon las visitas ni se asignaron tratamientos a personas. Las configuraciones de variables constituyen condiciones de comparación de modelos, sin pretensión causal.
+
+\section{Unidad de análisis y conjunto de datos}
+
+La unidad de análisis es un mes del registro consolidado atribuido a Saqsaywaman. El conjunto contiene 210 observaciones y 34 columnas, desde enero de 2009 hasta junio de 2026. La respuesta es \texttt{visitantes\_total}; el total coincide con la suma de las categorías nacional y extranjera en cada fila. La copia auditada tiene SHA-256 \texttt{f7f43912118cf9dd98c34dc491fb033d8aaf6a0f4ad4b9276b146f193167e425}.
+
+El conjunto reúne registros de visitas, clima, indicadores económicos, calendario, visitas a otros atractivos y pasajeros aéreos. Algunas columnas auxiliares tienen cobertura parcial y no fueron completadas con valores inventados. Para las fuentes y condiciones de consolidación se conserva el \texttt{README.md} del experimento. La equivalencia administrativa entre los registros históricos denominados Parque y Explanada todavía requiere confirmación institucional.
+
+\section{Variables y operacionalización}
+
+\begin{table}[H]
+\centering
+\caption{Variables y medidas operativas de la evaluación}
+\label{tab:variables-nuevas}
+\begingroup\small
+\begin{tabular}{@{}p{3.4cm}p{6.3cm}p{5.0cm}@{}}
+\toprule
+\textbf{Componente} & \textbf{Operacionalización} & \textbf{Medida o control}\\
+\midrule
+Respuesta & Total de visitas por mes & \texttt{visitantes\_total}\\
+Historial & Rezagos y resúmenes móviles de visitas & Información hasta $t-2$\\
+Variables externas observadas & Clima, economía, otros sitios y aeropuerto & Rezago de dos meses\\
+Calendario & Mes, días y festividades conocidos & Información del mes $t$\\
+Precisión & Diferencia entre visitas reales y previstas & MAE, RMSE, WAPE y MASE\\
+\bottomrule
+\end{tabular}
+\endgroup
+\par\vspace{0.3\baselineskip}
+\begin{minipage}{0.98\textwidth}\footnotesize\textit{Nota.} La presencia de una variable en el conjunto original no implica que haya sido incluida en todas las configuraciones. $t$ representa el mes objetivo.\end{minipage}
+\end{table}
+
+\section{Protocolo temporal}
+
+El entrenamiento inicial abarcó enero de 2009 a diciembre de 2019. La selección de configuraciones se hizo con 48 pronósticos mensuales de validación progresiva en 2020--2023. La evaluación retrospectiva comprendió 24 meses de 2024--2025. Enero a junio de 2026 se utilizó para auditoría descriptiva y no para elegir o evaluar el modelo.
+
+Para estimar el mes $t$, las variables observadas y las etiquetas de entrenamiento se limitaron a $t-2$ o antes. Las variables de calendario previamente conocidas se permitieron en $t$. Cada pronóstico se generó con una ventana expansiva; el escalado y la selección de características se ajustaron de nuevo dentro de la ventana de entrenamiento. El rezago de dos meses representa una disponibilidad simulada y no una verificación de las fechas reales de publicación de cada fuente.
+
+\section{Modelos, comparación y métricas}
+
+Se evaluaron el ingenuo estacional, \abbr{ETS}, \abbr{SARIMA}, \abbr{SARIMAX}, Ridge, Random Forest y XGBoost con CPU. Los ocho grupos de variables se compararon frente a la condición E01 de solo historial. Para atribuir una diferencia a un grupo externo se mantuvieron iguales el algoritmo y los 24 meses de evaluación. ETS y el ingenuo estacional actuaron como referencias históricas, no como configuraciones que aceptan todas las variables externas.
+
+\glsadd{sim-n}\glsadd{sim-t}\glsadd{sim-y}\glsadd{sim-yhat}
+\begin{equation}
+\mathrm{MAE}=\frac{1}{n}\sum_{t=1}^{n}|y_t-\hat y_t|.
+\label{eq:mae}
+\end{equation}
+\registrarecuacion{Error absoluto medio}
+\begin{equation}
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{t=1}^{n}(y_t-\hat y_t)^2}.
+\label{eq:rmse}
+\end{equation}
+\registrarecuacion{Raíz del error cuadrático medio}
+\begin{equation}
+\mathrm{WAPE}=\frac{\sum_{t=1}^{n}|y_t-\hat y_t|}{\sum_{t=1}^{n}|y_t|}\times100.
+\label{eq:wape}
+\end{equation}
+\registrarecuacion{Error porcentual absoluto ponderado}
+\begin{equation}
+\mathrm{MASE}=\frac{1}{n}\sum_{t=1}^{n}\frac{|y_t-\hat y_t|}{q_t},\qquad
+q_t=\operatorname{media}_{i\leq t-2}|y_i-y_{i-12}|.
+\label{eq:mase}
+\end{equation}
+\registrarecuacion{Error absoluto medio escalado}
+En \abbr{MASE}, $q_t$ se calcula con el historial disponible en cada origen. Las métricas se interpretan sobre las mismas fechas y en la misma escala de visitas. Una reducción porcentual se informa descriptivamente y no como una prueba de significancia.
+
+\section{Criterio de contraste}
+
+La proposición evaluable fue que al menos un grupo de variables externas reduce el MAE de un algoritmo respecto de ese mismo algoritmo con historial únicamente. La alternativa es que ningún grupo externo lo reduzca bajo el protocolo establecido. Esta comparación no implica que las variables externas sean superiores a todos los modelos estadísticos ni que expliquen causalmente las visitas.
+
+\section{Análisis de sensibilidad e incertidumbre}
+
+Para examinar la influencia de los cierres de 2020--2021, la selección de aprendizaje automático se recalculó descriptivamente en tres escenarios: validación completa de 2020--2023, exclusión de meses con cero visitas y periodo de recuperación 2022--2023. Se conservaron las predicciones producidas por el mismo protocolo; solo cambió el subconjunto empleado para resumir el MAE.
+
+En la evaluación 2024--2025 se calculó, para cada grupo externo, la diferencia mensual de error absoluto frente al historial con el mismo algoritmo. La ganancia media se acompañó con un intervalo percentil de 95\% obtenido mediante 5\,000 remuestreos de bloques circulares de tres meses. También se registró el número de meses favorables y una prueba pareada de rangos con signo de Wilcoxon. Los valores de $p$ se ajustaron dentro de cada algoritmo mediante Holm por las siete comparaciones externas. Estas pruebas son complementarias: con 24 meses y dependencia temporal, no sustituyen una evaluación prospectiva.
+
+\section{Reproducibilidad y ética}
+
+El programa \texttt{1\_setup\_data.py} valida la copia descargada y \texttt{2\_train.py} genera auditorías, predicciones, métricas y gráficos. Se conservaron código, dataset, versiones de dependencias y salidas de la ejecución. Los datos se presentan a nivel mensual agregado y no contienen identidades de visitantes. Una aplicación institucional futura requeriría verificar procedencia, oportunidad de publicación y permisos de uso de las series.

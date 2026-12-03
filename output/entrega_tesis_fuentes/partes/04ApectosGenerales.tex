@@ -1,0 +1,54 @@
+﻿\clearpage
+\chapter{Planteamiento del problema}
+
+\section{Descripción de la realidad problemática}
+
+El Plan Maestro del Parque Arqueológico Nacional de Saqsaywaman señala necesidades de cuantificación del flujo, organización turística y regulación de aforos en diversos sectores (Ministerio de Cultura, 2024a, pp. 284--285, 292). Estas observaciones institucionales dan contexto al estudio. No permiten concluir que todas las dificultades continúen ni atribuirlas a la falta de un modelo predictivo.
+
+Para prever visitas mensuales se dispone de un historial de conteos. También existen series de clima, economía, calendario, otros atractivos y transporte aéreo. Su incorporación puede mejorar una predicción, pero también puede introducir ruido, problemas de cobertura o información que no estaría disponible en el momento necesario. Por ello, la conveniencia de agregarlas debe comprobarse mediante comparaciones temporales justas.
+
+El conjunto consolidado del experimento contiene 210 meses entre 2009 y junio de 2026. Incluye meses con cero visitas y advertencias sobre la equivalencia histórica entre registros denominados Parque Arqueológico y Explanada. El registro de pasajeros aéreos recientes y una cifra de precipitación de febrero de 2022 requieren cotejo documental. Esas condiciones limitan la interpretación de cualquier resultado.
+
+La pregunta informático-científica es si los grupos de variables externas aportan precisión adicional al pronóstico mensual de visitas a Saqsaywaman, comparados con el historial en el mismo algoritmo y periodo. No se estudia el efecto causal de clima, economía o transporte sobre las visitas, ni se mide la capacidad de carga.
+
+\section{Delimitación}
+
+La unidad de análisis es el mes calendario. La variable objetivo es el total de visitas registrado en el conjunto consolidado. Se utilizaron enero de 2009 a diciembre de 2025 para el experimento y enero a junio de 2026 solo para auditoría descriptiva. La evaluación se realizó retrospectivamente sobre enero de 2024 a diciembre de 2025. La denominación y equivalencia institucional de las series históricas queda sujeta a verificación.
+
+\section{Formulación del problema}
+
+\subsection{Problema general}
+
+\accion{¿En qué medida mejora la precisión del pronóstico mensual} \tecnologia{al incorporar grupos de variables externas a modelos de aprendizaje automático frente al uso del historial} \aplicacion{de visitas a Saqsaywaman?}
+
+\subsection{Problemas específicos}
+
+\accion{¿Qué cobertura, continuidad y anomalías presenta} \tecnologia{el conjunto mensual consolidado de variables internas y externas} \aplicacion{para Saqsaywaman entre 2009 y 2026?}
+
+\accion{¿Cómo organizar una comparación} \tecnologia{de ocho grupos de variables y modelos estadísticos y de aprendizaje automático, evitando fuga temporal} \aplicacion{en el pronóstico de visitas a Saqsaywaman?}
+
+\accion{¿Qué diferencia de error muestran} \tecnologia{las variables de clima, economía, calendario, otros atractivos y aeropuerto frente al historial, usando el mismo algoritmo y meses} \aplicacion{para Saqsaywaman?}
+
+\accion{¿Cuál de las configuraciones evaluadas alcanza menor error y bajo qué límites de interpretación} \tecnologia{en la validación progresiva y la evaluación retrospectiva} \aplicacion{de las visitas a Saqsaywaman?}
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+\accion{Evaluar el aporte de grupos de variables externas a la precisión del pronóstico mensual} \tecnologia{mediante modelos de aprendizaje automático comparados con referencias estadísticas y con el historial solo} \aplicacion{para las visitas a Saqsaywaman.}
+
+\subsection{Objetivos específicos}
+
+\accion{Auditar y caracterizar} \tecnologia{la cobertura, continuidad, valores cero y procedencia de las variables internas y externas} \aplicacion{del conjunto mensual de Saqsaywaman.}
+
+\accion{Implementar una evaluación reproducible} \tecnologia{de ocho configuraciones de variables, modelos estadísticos y de aprendizaje automático con corte temporal de disponibilidad} \aplicacion{para Saqsaywaman.}
+
+\accion{Cuantificar las diferencias de precisión} \tecnologia{entre cada grupo externo y el historial, con igual algoritmo, meses y métricas de error} \aplicacion{en el pronóstico mensual de visitas a Saqsaywaman.}
+
+\accion{Interpretar el modelo con menor error y las amenazas a la validez} \tecnologia{a partir de la validación progresiva y la evaluación retrospectiva} \aplicacion{del registro de Saqsaywaman.}
+
+\section{Justificación y alcance}
+
+La comparación aporta evidencia local y reproducible sobre cuándo una fuente adicional ayuda a pronosticar. También evita atribuir valor a una variable externa solo porque coincide con meses de alta demanda. El código, las predicciones por mes, las métricas y las incidencias se conservan como evidencia revisable.
+
+El enfoque es cuantitativo y predictivo-evaluativo. El resultado es un análisis experimental ejecutable, no un sistema web ni una intervención en la administración turística. La investigación no demuestra reducción de colas, optimización de personal ni cambios en conservación patrimonial. Los resultados son retrospectivos y se limitan a la calidad y disponibilidad asumida del conjunto consolidado.

@@ -1,0 +1,35 @@
+variable,grupo,fuente_declarada,url_institucional,cobertura_en_csv,uso_modelado,estado_documental,accion_pendiente
+fecha,identificador,Calendario gregoriano,,2009-01 a 2026-06,indice temporal,reproducible,ninguna
+visitantes_total,visitas,MINCETUR y Ministerio de Cultura,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,objetivo,fuente oficial identificada,confirmar equivalencia Parque-Explanada
+visitantes_nacionales,visitas,MINCETUR y Ministerio de Cultura,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,confirmar equivalencia Parque-Explanada
+visitantes_extranjeros,visitas,MINCETUR y Ministerio de Cultura,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,confirmar equivalencia Parque-Explanada
+visitas_ollantaytambo,otros_atractivos,MINCETUR,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,cotejar archivo histórico original
+visitas_pisaq,otros_atractivos,MINCETUR,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,cotejar archivo histórico original
+visitas_moray,otros_atractivos,MINCETUR,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,cotejar archivo histórico original
+visitas_raqchi,otros_atractivos,MINCETUR,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,cotejar archivo histórico original
+visitas_machu_picchu_ciudad_inka,otros_atractivos,MINCETUR,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,cotejar archivo histórico original
+visitas_tipon,otros_atractivos,MINCETUR,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,cotejar archivo histórico original
+visitas_pikillaqta,otros_atractivos,MINCETUR,https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-tur%C3%ADsticos-del-per%C3%BA-ministerio-de-comercio-exterior-y-turismo-mincetur,2009-01 a 2026-06,rezago t-2,fuente oficial identificada,cotejar archivo histórico original
+pasajeros_aeropuerto_total,aeropuerto,CORPAC y MINCETUR,https://portalapp.corpac.gob.pe/,2009-01 a 2025-12,rezago t-2,parcialmente verificada,cotejar 2020-2025 con tablas oficiales originales
+pasajeros_aeropuerto_domesticos,aeropuerto_auxiliar,CORPAC y compendios,https://portalapp.corpac.gob.pe/,2009-01 a 2019-12,no modelada,cobertura parcial,anexar archivo histórico original
+pasajeros_aeropuerto_internacionales,aeropuerto_auxiliar,CORPAC y compendios,https://portalapp.corpac.gob.pe/,2009-01 a 2019-12,no modelada,cobertura parcial,anexar archivo histórico original
+boletos_turisticos,auxiliar,Compendios turísticos,,2009-01 a 2019-12,no modelada,cobertura parcial,identificar archivo y tabla exactos
+turistas_internacionales_peru,auxiliar,MINCETUR,,2009-01 a 2019-12,no modelada,cobertura parcial,identificar archivo y tabla exactos
+tipo_cambio_pen_usd,economia,BCRP,https://estadisticas.bcrp.gob.pe/estadisticas/series/index,2009-01 a 2026-06,rezago t-2,portal oficial identificado,registrar código exacto de serie
+inflacion_lima_pct,economia,BCRP,https://estadisticas.bcrp.gob.pe/estadisticas/series/index,2009-01 a 2026-06,rezago t-2,portal oficial identificado,registrar código exacto de serie y transformación mensual
+arribos_hospedaje_cusco,auxiliar,Reportes regionales de turismo,,2009-01 a 2019-12,no modelada,cobertura parcial,identificar reporte y tabla exactos
+mes,calendario,Derivada de fecha,,2009-01 a 2026-06,mes objetivo,reproducible,ninguna
+dias_mes,calendario,Derivada de fecha,,2009-01 a 2026-06,mes objetivo,reproducible,ninguna
+dias_fin_semana,calendario,Derivada de fecha,,2009-01 a 2026-06,mes objetivo,reproducible,ninguna
+dias_semana_santa,calendario,Calendario oficial y cálculo,,2009-01 a 2026-06,mes objetivo,reproducible,documentar regla de conteo en diccionario
+mes_inti_raymi,calendario,Calendario local,,2009-01 a 2026-06,mes objetivo,reproducible,documentar codificación binaria
+mes_fiestas_patrias,calendario,Calendario oficial,,2009-01 a 2026-06,mes objetivo,reproducible,documentar codificación binaria
+temperatura_media_c,clima,NASA POWER,https://power.larc.nasa.gov/data-access-viewer/,2009-01 a 2026-06,rezago t-2,fuente declarada,archivar consulta coordenadas y parámetros
+temperatura_max_media_c,clima,NASA POWER,https://power.larc.nasa.gov/data-access-viewer/,2009-01 a 2026-06,rezago t-2,fuente declarada,archivar consulta coordenadas y parámetros
+temperatura_min_media_c,clima,NASA POWER,https://power.larc.nasa.gov/data-access-viewer/,2009-01 a 2026-06,rezago t-2,fuente declarada,archivar consulta coordenadas y parámetros
+humedad_pct,clima,NASA POWER,https://power.larc.nasa.gov/data-access-viewer/,2009-01 a 2026-06,rezago t-2,fuente declarada,archivar consulta coordenadas y parámetros
+viento_ms,clima,NASA POWER,https://power.larc.nasa.gov/data-access-viewer/,2009-01 a 2026-06,rezago t-2,fuente declarada,archivar consulta coordenadas y parámetros
+precipitacion_mm,clima,NASA POWER,https://power.larc.nasa.gov/data-access-viewer/,2009-01 a 2026-06,rezago t-2,advertencia activa,cotejar febrero de 2022 y archivar consulta
+dias_lluviosos,clima,NASA POWER y transformación,https://power.larc.nasa.gov/data-access-viewer/,2009-01 a 2026-06,rezago t-2,transformación no reconstruible con el repositorio,documentar umbral y agregación diaria
+feriados_nacionales,calendario,Decreto Legislativo 713 y leyes modificatorias,https://www.gob.pe/feriados,2009-01 a 2026-06,mes objetivo,reproducible,conservar control de vigencia por fecha
+feriados_entre_semana,calendario,Derivada de feriados y fecha,https://www.gob.pe/feriados,2009-01 a 2026-06,mes objetivo,reproducible,conservar control de vigencia por fecha

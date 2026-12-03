@@ -1,0 +1,36 @@
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Índice general}
+\tableofcontents
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Índice de figuras}
+\listoffigures
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Índice de tablas}
+\renewcommand{\listtablename}{Índice de tablas}
+\listoftables
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Índice de ecuaciones}
+\listofequations
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Índice de anexos}
+\listofannexes
+
+\clearpage\phantomsection\hypertarget{lista-abreviaturas}{}
+\renewcommand{\entryname}{Abreviatura}
+\renewcommand{\descriptionname}{Significado}
+\renewcommand{\pagelistname}{Página(s)}
+\printnoidxglossary[type=abreviaturas,style=plan3col,sort=word,title={Lista de abreviaturas}]
+
+\clearpage
+\renewcommand{\entryname}{Símbolo}
+\renewcommand{\descriptionname}{Significado matemático y computacional}
+\printnoidxglossary[type=simbolos,style=plansimbolos,sort=def,title={Lista de símbolos}]
+
+\clearpage
+\renewcommand{\entryname}{Término}
+\renewcommand{\descriptionname}{Significado}
+\printnoidxglossary[type=terminos,style=plan3col,sort=def,title={Glosario de términos}]

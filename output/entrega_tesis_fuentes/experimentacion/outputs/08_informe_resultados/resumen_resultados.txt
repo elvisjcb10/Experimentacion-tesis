@@ -1,0 +1,24 @@
+RESUMEN CIENTÍFICO DE RESULTADOS
+====================================================================
+ML elegido exclusivamente en validación 2020-2023: E06_aeropuerto / Ridge.
+MAE de validación del ML elegido: 15391.32 visitantes.
+MAE retrospectivo 2024-2025 del ML elegido: 9176.04 visitantes.
+Mejor resultado retrospectivo global: E01_historial / ETS, MAE 7657.29.
+
+Aporte de variables externas para el mismo algoritmo (positivo = mejora frente a E01):
+- E06_aeropuerto: 4.21% (diferencia MAE -403.19).
+- E03_economia: 1.03% (diferencia MAE -98.51).
+- E01_historial: 0.00% (diferencia MAE +0.00).
+- E04_calendario: -0.09% (diferencia MAE +8.93).
+- E07_externas: -0.53% (diferencia MAE +50.30).
+- E05_otros_sitios: -0.74% (diferencia MAE +70.88).
+- E02_clima: -1.35% (diferencia MAE +129.42).
+- E08_seleccion: -21.42% (diferencia MAE +2051.48).
+
+Interpretación:
+- Las diferencias comparan el mismo algoritmo y los mismos 24 meses.
+- Una correlación o importancia alta no demuestra causalidad.
+- La evaluación 2024-2025 es retrospectiva y no una prueba independiente.
+- Las variables externas se rezagan dos meses salvo el calendario conocido; este rezago es un supuesto de simulación.
+- Los ceros publicados se conservan. Los datos aeroportuarios recientes y la equivalencia Parque/Explanada requieren cotejo.
+- Tiempo total: 83.1 s. Pico de RAM: 350.2 MiB.
